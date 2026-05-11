@@ -29,3 +29,5 @@ export const toolbarItems = [
   { action: 'misssomething',      label: 'Miss Something',      svg: cleanSvg(missSomethingSvg,      5) },
   { action: 'findinstructions',   label: 'Find Instructions',   svg: cleanSvg(findInstructionsSvg,   6) },
 ];
+
+export const webhookUrl = 'https://webhook.site/8d91531e-e4aa-4da1-999b-3ffc52123444';

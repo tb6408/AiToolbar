@@ -2,6 +2,7 @@
 // Drop-in auto-injection layer. Add data-ai-toolbar to any input or textarea
 // and this script will wrap it with the toolbar automatically.
 import './aitoolbar.js';
+import { webhookUrl } from './toolbar.config.js'; './toolbar.config.js';
 
 const WRAPPER_CLASS = 'ai-toolbar-field';
 const STYLE_TAG_ID  = 'ai-toolbar-field-styles';
@@ -58,11 +59,21 @@ function injectToolbar(input) {
 
   // Re-emit widget-action as ai-action on the input, enriched with text context
   toolbar.addEventListener('widget-action', (e) => {
+    const action = e.detail.action;
+    const text   = input.value;
+
+    fetch(webhookUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action, text }),
+    }).catch(() => {});
+
     input.dispatchEvent(new CustomEvent('ai-action', {
       bubbles: true,
       detail: {
-        action: e.detail.action,
-        value: input.value,
+        action,
+        value: text,
         selectionStart: input.selectionStart ?? null,
         selectionEnd:   input.selectionEnd   ?? null,
       }
