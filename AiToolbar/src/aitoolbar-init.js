@@ -54,7 +54,7 @@ function injectToolbar(input) {
   wrapper.appendChild(input);
 
   const toolbar = document.createElement('ai-toolbar');
-  wrapper.appendChild(toolbar);
+  wrapper.prepend(toolbar);
 
   // Re-emit widget-action as ai-action on the input, enriched with text context
   toolbar.addEventListener('widget-action', (e) => {

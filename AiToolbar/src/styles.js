@@ -25,6 +25,7 @@ export function getStyles() {
       transition: color 0.15s ease;
     aspect-ratio: 1;
     height: 100%;
+    max-height: 32px;
     padding: 2px;
     }
 
