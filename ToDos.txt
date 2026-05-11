@@ -1,0 +1,13 @@
+-change "Grammar Check" to "Find Instructions"
+
+-enlarge icons in expanded toolbar
+
+-stop it from collapsing while moving to hover, manual close?
+
+-handle rich responses from gpt endpoint
+
+-abstract widget JS from textbox
+
+-package to distribute
+
+-test in other environments

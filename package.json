@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.6",
+    "gsap": "^3.15.0"
+  }
+}

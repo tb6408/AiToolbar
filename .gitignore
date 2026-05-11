@@ -1,0 +1,5 @@
+# Root-level dependencies
+node_modules/
+
+# Claude Code local settings (user-specific)
+.claude/settings.local.json
